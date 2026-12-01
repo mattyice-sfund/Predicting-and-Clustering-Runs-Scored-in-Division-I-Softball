@@ -17,6 +17,7 @@ I started with importing necessary packages and setting the format for
 visualizations.
 
 ``` python
+df-print: paged
 import pandas as pd
 import numpy as np
 import statsmodels.formula.api as smf
