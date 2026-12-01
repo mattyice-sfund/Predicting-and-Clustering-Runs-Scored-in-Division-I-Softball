@@ -17,7 +17,6 @@ I started with importing necessary packages and setting the format for
 visualizations.
 
 ``` python
-df-print: paged
 import pandas as pd
 import numpy as np
 import statsmodels.formula.api as smf
@@ -87,12 +86,12 @@ inspected to figure out which offensive statistics should be pulled out
 for the model. Anythng with “\_a” at the end is an opponent statistic
 and was not included for further analysis. RBIs were taken out, as they
 directly lead to a run being scored. The specific offensive statistics I
-ended with included at-bats (ab), runs (r), hits (h), doubles (x2b), 
-triples (x3b), home runs (hr), walks (bb), hit by pitches (hbp), 
-sacrifice flies (sf), sacrifice hits (sh), strikeouts (k), double
-plays (dp), stolen bases (sb), caught stolen bases (csb), picked
-(picked), ground outs (go), and fly outs (fo). These values were grouped
-by game_id, team, and season to create one row for each team by game.
+ended with included at-bats (ab), runs (r), hits (h), doubles (x2b),
+triples (x3b), home runs (hr), walks (bb), hit by pitches (hbp),
+sacrifice flies (sf), sacrifice hits (sh), strikeouts (k), double plays
+(dp), stolen bases (sb), caught stolen bases (csb), picked (picked),
+ground outs (go), and fly outs (fo). These values were grouped by
+game_id, team, and season to create one row for each team by game.
 
 ``` python
 softball_grouped = softball.groupby(['game_id', 'team', 'season'])[[ 'ab', 'r', 'h', 'x2b', 'x3b', 'tb', 'hr',
@@ -109,9 +108,9 @@ softball_grouped.shape
 The grouped dataset has 205,133 rows and 21 columns.
 
 ``` python
-print(softball_grouped.groupby('season').apply(
+softball_grouped.groupby('season').apply(
     lambda x: x.isna().sum()
-))
+)
 ```
 
 <div>
@@ -154,7 +153,7 @@ will be explored in the following preprocessing with the describe
 function and value counts.
 
 ``` python
-print(softball_grouped.describe())
+softball_grouped.describe()
 ```
 
 <div>
@@ -200,7 +199,7 @@ summary_by_season = (
       .round(3)
 )
 
-print(summary_by_season)
+summary_by_season
 ```
 
 <div>
@@ -808,7 +807,7 @@ softball_grouped.columns
           dtype='str')
 
 ``` python
-print(softball_grouped)
+softball_grouped
 ```
 
 <div>
@@ -920,7 +919,7 @@ had an at-bats value of zero. This removes the issue found with 2012 and
 
 ``` python
 softball_grouped = softball_grouped[softball_grouped['ab'] != 0]
-print(softball_grouped)
+softball_grouped
 ```
 
 <div>
@@ -1014,7 +1013,7 @@ team_totals['sb opportunity rate'] = round(team_totals['sb']/(team_totals['x1b']
 team_totals['single share'] = round(team_totals['x1b']/team_totals['h'], 3)
 team_totals['strikeout ratio'] = round(team_totals['k']/team_totals['pa'], 3)
 team_totals = team_totals[['team', 'season', 'iso', 'sb opportunity rate', 'single share', 'strikeout ratio', 'r']]
-print(team_totals)
+team_totals
 ```
 
 <div>
@@ -1159,15 +1158,15 @@ solution depending on initial centroid values, and the method struggling
 with outliers and a high number of variables. With limited clusters
 needed to classify offensive strategy, a moderate number of offensive
 variables to utilize for clusters, and a great way to show groups
-already present in data, k-means is the best method for clustering
-offensive strategy by NCAA tournament team for the 2025 season.
+already present, k-means is the best method for clustering offensive
+strategy by NCAA tournament team for the 2025 season.
 
 ## Models and Results
 
 ### XGBoost Model
 
-A training dataset was created for the years 2012 through 2023, and a test dataset was
-created for the years 2024 and 2025.
+A training dataset was created for the years 2012 through 2023, and a
+test dataset was created for the years 2024 and 2025.
 
 ``` python
 Xtraining = softball_grouped[(softball_grouped['season'] >= '2012') & (softball_grouped['season'] < '2024')]
@@ -1332,7 +1331,8 @@ each tree.
 -Column Sample By Tree = 0.80 - 80% of columns are selected when
 building each tree.
 
--Best RMSE = 1.84
+-Best RMSE = 1.84 - The lowest root mean squared error value was roughly
+1.84.
 
 -Best Round = 858 - There should be 858 boosting rounds.
 
@@ -1570,7 +1570,7 @@ g_elbow
 src="SoftballProjectPrework_files/figure-commonmark/cell-52-output-1.png"
 width="640" height="480" />
 
-To complement the elbow method, the silhouette method was used to
+To complement the elbow method, the silhouette method was utilized to
 find the necessary number of clusters.
 
 ``` python
@@ -1701,7 +1701,7 @@ cluster2 = X[X["cluster"] == 2]
 ```
 
 ``` python
-print(cluster0.describe())
+cluster0.describe()
 ```
 
 <div>
@@ -1731,7 +1731,7 @@ print(cluster0.describe())
 </div>
 
 ``` python
-print(cluster1.describe())
+cluster1.describe()
 ```
 
 <div>
@@ -1761,7 +1761,7 @@ print(cluster1.describe())
 </div>
 
 ``` python
-print(cluster2.describe())
+cluster2.describe()
 ```
 
 <div>
@@ -1948,6 +1948,8 @@ offensively focused on “speed”.
 
 ## Discussion
 
+### SHAP
+
 In the SHAP plot of the XGBoost model, the most important features were
 slugging percentage, plate appearances, strikeouts, stolen bases,
 on-base percentage, home runs, sacrifice flies, doubles, and singles.
@@ -1963,6 +1965,8 @@ runs. Another important takeaway is that higher values of sacrifice hits
 prioritize bunting, so this is something teams should limit to maximize
 their run generation.
 
+### Clustering
+
 For clustering, the groups of teams that the k-means method pulled out
 stood out clearly. After analyzing each cluster, it was notable how well
 it separated teams based on speed, power, and contact. The majority of
@@ -1970,22 +1974,26 @@ tournament teams for 2025 fell into the “power” or “contact” buckets. As
 the number of runs scored continues to increase, a power-focused offense
 will be necessary to compete over the coming years.
 
+### Limitations
+
 This model is limited due to the changing nature of collegiate
 athletics. The transfer portal, NIL, conference realignment, and stadium
 dimensions all play a role in run generation and can’t be accounted for
 in the model.
 
-In terms of future work, I would make a few
-adjustments to this project. First, I would like a way to verify that
-the statistics from the data pulled match actual box scores. There were
-some inconsistencies in my exploratory data analysis that I would like
-more clarification on by either doing more analysis or reaching out to
-the creator of the dataset. Second, I would like to add in variables
-such as ground outs, fly outs, and line drives across all games to
-understand how these variables impact run generation. I would also like
-to drop plate appearances, as the commonsense explanation that coming up
-to the plate more leads to more runs generated has no true actionable
-impact for a coaching staff. Finally, an interesting next step would be
+### Future Work
+
+In terms of future work and changes, I would make a few adjustments to
+this project. First, I would like a way to verify that the statistics
+from the data pulled match actual box scores. There were some
+inconsistencies in my exploratory data analysis that I would like more
+clarification on by either doing more analysis or reaching out to the
+creator of the dataset. Second, I would like to add in variables such as
+ground outs, fly outs, and line drives across all games to understand
+how these variables impact run generation. I would also like to drop
+plate appearances, as the commonsense explanation that coming up to the
+plate more leads to more runs generated has no true actionable impact
+for a coaching staff. Finally, an interesting next step would be
 grouping teams and comparing these metrics by conference across years.
 This would show if conferences should target different factors to
 maximize run-scoring potential at a granular level, as well as how
