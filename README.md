@@ -86,9 +86,9 @@ inspected to figure out which offensive statistics should be pulled out
 for the model. Anythng with “\_a” at the end is an opponent statistic
 and was not included for further analysis. RBIs were taken out, as they
 directly lead to a run being scored. The specific offensive statistics I
-ended with included at bats (ab), runs (r), hits (h), x2b (doubles), x3b
-(triples), total bases (tb), home runs (hr), walks (bb), hit by pitches
-(hbp), sacrifice flies (sf), sacrifice hits (sh), strikeouts (k), double
+ended with included at-bats (ab), runs (r), hits (h), doubles (x2b), 
+triples (x3b), home runs (hr), walks (bb), hit by pitches (hbp), 
+sacrifice flies (sf), sacrifice hits (sh), strikeouts (k), double
 plays (dp), stolen bases (sb), caught stolen bases (csb), picked
 (picked), ground outs (go), and fly outs (fo). These values were grouped
 by game_id, team, and season to create one row for each team by game.
@@ -108,9 +108,9 @@ softball_grouped.shape
 The grouped dataset has 205,133 rows and 21 columns.
 
 ``` python
-softball_grouped.groupby('season').apply(
+print(softball_grouped.groupby('season').apply(
     lambda x: x.isna().sum()
-)
+))
 ```
 
 <div>
@@ -153,7 +153,7 @@ will be explored in the following preprocessing with the describe
 function and value counts.
 
 ``` python
-softball_grouped.describe()
+print(softball_grouped.describe())
 ```
 
 <div>
@@ -199,7 +199,7 @@ summary_by_season = (
       .round(3)
 )
 
-summary_by_season
+print(summary_by_season)
 ```
 
 <div>
@@ -807,7 +807,7 @@ softball_grouped.columns
           dtype='str')
 
 ``` python
-softball_grouped
+print(softball_grouped)
 ```
 
 <div>
@@ -919,7 +919,7 @@ had an at-bats value of zero. This removes the issue found with 2012 and
 
 ``` python
 softball_grouped = softball_grouped[softball_grouped['ab'] != 0]
-softball_grouped
+print(softball_grouped)
 ```
 
 <div>
@@ -1013,7 +1013,7 @@ team_totals['sb opportunity rate'] = round(team_totals['sb']/(team_totals['x1b']
 team_totals['single share'] = round(team_totals['x1b']/team_totals['h'], 3)
 team_totals['strikeout ratio'] = round(team_totals['k']/team_totals['pa'], 3)
 team_totals = team_totals[['team', 'season', 'iso', 'sb opportunity rate', 'single share', 'strikeout ratio', 'r']]
-team_totals
+print(team_totals)
 ```
 
 <div>
@@ -1128,9 +1128,7 @@ trend of softball having an enhanced focus on offense over the past few
 seasons.
 
 After creating the visualizations, the ground outs, fly outs, picked,
-and caught stolen bases variables were all dropped. A training dataset
-was created for the years 2012 through 2023, and a test dataset was
-created for the years 2024 and 2025.
+and caught stolen bases variables were all dropped.
 
 ``` python
 softball_grouped = softball_grouped.drop(columns=['go', 'fo', 'picked', 'csb'])
@@ -1160,12 +1158,15 @@ solution depending on initial centroid values, and the method struggling
 with outliers and a high number of variables. With limited clusters
 needed to classify offensive strategy, a moderate number of offensive
 variables to utilize for clusters, and a great way to show groups
-already present in clusters, k-means is the best method for clustering
+already present in data, k-means is the best method for clustering
 offensive strategy by NCAA tournament team for the 2025 season.
 
 ## Models and Results
 
 ### XGBoost Model
+
+A training dataset was created for the years 2012 through 2023, and a test dataset was
+created for the years 2024 and 2025.
 
 ``` python
 Xtraining = softball_grouped[(softball_grouped['season'] >= '2012') & (softball_grouped['season'] < '2024')]
@@ -1568,8 +1569,8 @@ g_elbow
 src="SoftballProjectPrework_files/figure-commonmark/cell-52-output-1.png"
 width="640" height="480" />
 
-To complement the elbow method, the silhouette method was utilized to
-find the necessary number of clusters to utilize.
+To complement the elbow method, the silhouette method was used to
+find the necessary number of clusters.
 
 ``` python
 def silhouette_for_k(k, x):
@@ -1699,7 +1700,7 @@ cluster2 = X[X["cluster"] == 2]
 ```
 
 ``` python
-cluster0.describe()
+print(cluster0.describe())
 ```
 
 <div>
@@ -1729,7 +1730,7 @@ cluster0.describe()
 </div>
 
 ``` python
-cluster1.describe()
+print(cluster1.describe())
 ```
 
 <div>
@@ -1759,7 +1760,7 @@ cluster1.describe()
 </div>
 
 ``` python
-cluster2.describe()
+print(cluster2.describe())
 ```
 
 <div>
@@ -1973,7 +1974,7 @@ athletics. The transfer portal, NIL, conference realignment, and stadium
 dimensions all play a role in run generation and can’t be accounted for
 in the model.
 
-In terms of future work and changes with more time, I would make a few
+In terms of future work, I would make a few
 adjustments to this project. First, I would like a way to verify that
 the statistics from the data pulled match actual box scores. There were
 some inconsistencies in my exploratory data analysis that I would like
