@@ -1,4 +1,4 @@
-# Predicting and Clustering Runs Scored in Division-I Softball
+# Predicting Run Generation and Clustering Offensive Style in Division-I Softball
 
 
 ### Introduction
