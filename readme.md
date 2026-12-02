@@ -18,6 +18,7 @@ visualizations.
 
 ``` python
 import pandas as pd
+pd.set_option('display.notebook_repr_html', False)
 import numpy as np
 import statsmodels.formula.api as smf
 from plotnine import (
@@ -56,7 +57,7 @@ import pandas as pd
 softball = pd.read_csv(r"C:\Users\SFU\Downloads\MachineLearning\softball_hitting_combined.csv")
 ```
 
-    C:\Users\SFU\AppData\Local\Temp\ipykernel_19472\2803597404.py:2: DtypeWarning: Columns (74: sv, 75: ord_appeared) have mixed types. Specify dtype option on import or set low_memory=False.
+    C:\Users\SFU\AppData\Local\Temp\ipykernel_2336\2803597404.py:2: DtypeWarning: Columns (74: sv, 75: ord_appeared) have mixed types. Specify dtype option on import or set low_memory=False.
 
 ``` python
 softball.shape
@@ -113,38 +114,39 @@ softball_grouped.groupby('season').apply(
 )
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+            game_id  team  ab  r  h  x2b  x3b  tb  hr  bb  hbp  sf  sh  k  dp  sb  \
+    season                                                                          
+    2012          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2013          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2014          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2015          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2016          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2017          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2018          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2019          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2020          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2021          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2022          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2023          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2024          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
+    2025          0     0   0  0  0    0    0   0   0   0    0   0   0  0   0   0   
 
-|  | game_id | team | ab | r | h | x2b | x3b | tb | hr | bb | hbp | sf | sh | k | dp | sb | csb | picked | go | fo |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| season |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 2012 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2013 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2014 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2015 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2016 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2017 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2018 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2019 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2020 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2021 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2022 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2023 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2024 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2025 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-</div>
+            csb  picked  go  fo  
+    season                       
+    2012      0       0   0   0  
+    2013      0       0   0   0  
+    2014      0       0   0   0  
+    2015      0       0   0   0  
+    2016      0       0   0   0  
+    2017      0       0   0   0  
+    2018      0       0   0   0  
+    2019      0       0   0   0  
+    2020      0       0   0   0  
+    2021      0       0   0   0  
+    2022      0       0   0   0  
+    2023      0       0   0   0  
+    2024      0       0   0   0  
+    2025      0       0   0   0  
 
 An analysis of missing values by season shows that there are no missing
 values across any season. This could be misleading, as zeros could have
@@ -156,31 +158,55 @@ function and value counts.
 softball_grouped.describe()
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+                game_id         season             ab              r  \
+    count  2.051330e+05  205133.000000  205133.000000  205133.000000   
+    mean   2.127160e+06    2018.509684      25.747471       4.281315   
+    std    1.650396e+06       4.135208       4.750036       3.623842   
+    min    1.074010e+05    2012.000000       0.000000       0.000000   
+    25%    9.013150e+05    2015.000000      23.000000       1.000000   
+    50%    1.922679e+06    2018.000000      26.000000       3.000000   
+    75%    2.210533e+06    2022.000000      28.000000       6.000000   
+    max    6.386049e+06    2025.000000      65.000000      35.000000   
 
-|  | game_id | season | ab | r | h | x2b | x3b | tb | hr | bb | hbp | sf | sh | k | dp | sb | csb | picked | go | fo |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| count | 2.051330e+05 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.00000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 | 205133.000000 |
-| mean | 2.127160e+06 | 2018.509684 | 25.747471 | 4.281315 | 7.043898 | 1.118850 | 0.14883 | 8.280886 | 0.615864 | 2.730526 | 0.538475 | 0.200260 | 0.514988 | 4.420942 | 0.269771 | 0.943198 | 0.082683 | 0.000034 | 6.557726 | 6.271122 |
-| std | 1.650396e+06 | 4.135208 | 4.750036 | 3.623842 | 3.523843 | 1.189031 | 0.40585 | 6.952985 | 0.924714 | 2.120091 | 0.812975 | 0.467408 | 0.775414 | 2.905843 | 0.529119 | 1.322399 | 0.431605 | 0.005842 | 3.607881 | 3.485545 |
-| min | 1.074010e+05 | 2012.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.00000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 |
-| 25% | 9.013150e+05 | 2015.000000 | 23.000000 | 1.000000 | 4.000000 | 0.000000 | 0.00000 | 2.000000 | 0.000000 | 1.000000 | 0.000000 | 0.000000 | 0.000000 | 2.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 4.000000 | 4.000000 |
-| 50% | 1.922679e+06 | 2018.000000 | 26.000000 | 3.000000 | 7.000000 | 1.000000 | 0.00000 | 8.000000 | 0.000000 | 2.000000 | 0.000000 | 0.000000 | 0.000000 | 4.000000 | 0.000000 | 0.000000 | 0.000000 | 0.000000 | 7.000000 | 6.000000 |
-| 75% | 2.210533e+06 | 2022.000000 | 28.000000 | 6.000000 | 9.000000 | 2.000000 | 0.00000 | 13.000000 | 1.000000 | 4.000000 | 1.000000 | 0.000000 | 1.000000 | 6.000000 | 0.000000 | 1.000000 | 0.000000 | 0.000000 | 9.000000 | 9.000000 |
-| max | 6.386049e+06 | 2025.000000 | 65.000000 | 35.000000 | 28.000000 | 10.000000 | 5.00000 | 72.000000 | 13.000000 | 22.000000 | 8.000000 | 5.000000 | 7.000000 | 27.000000 | 5.000000 | 32.000000 | 11.000000 | 1.000000 | 32.000000 | 31.000000 |
+                       h            x2b           x3b             tb  \
+    count  205133.000000  205133.000000  205133.00000  205133.000000   
+    mean        7.043898       1.118850       0.14883       8.280886   
+    std         3.523843       1.189031       0.40585       6.952985   
+    min         0.000000       0.000000       0.00000       0.000000   
+    25%         4.000000       0.000000       0.00000       2.000000   
+    50%         7.000000       1.000000       0.00000       8.000000   
+    75%         9.000000       2.000000       0.00000      13.000000   
+    max        28.000000      10.000000       5.00000      72.000000   
 
-</div>
+                      hr             bb            hbp             sf  \
+    count  205133.000000  205133.000000  205133.000000  205133.000000   
+    mean        0.615864       2.730526       0.538475       0.200260   
+    std         0.924714       2.120091       0.812975       0.467408   
+    min         0.000000       0.000000       0.000000       0.000000   
+    25%         0.000000       1.000000       0.000000       0.000000   
+    50%         0.000000       2.000000       0.000000       0.000000   
+    75%         1.000000       4.000000       1.000000       0.000000   
+    max        13.000000      22.000000       8.000000       5.000000   
+
+                      sh              k             dp             sb  \
+    count  205133.000000  205133.000000  205133.000000  205133.000000   
+    mean        0.514988       4.420942       0.269771       0.943198   
+    std         0.775414       2.905843       0.529119       1.322399   
+    min         0.000000       0.000000       0.000000       0.000000   
+    25%         0.000000       2.000000       0.000000       0.000000   
+    50%         0.000000       4.000000       0.000000       0.000000   
+    75%         1.000000       6.000000       0.000000       1.000000   
+    max         7.000000      27.000000       5.000000      32.000000   
+
+                     csb         picked             go             fo  
+    count  205133.000000  205133.000000  205133.000000  205133.000000  
+    mean        0.082683       0.000034       6.557726       6.271122  
+    std         0.431605       0.005842       3.607881       3.485545  
+    min         0.000000       0.000000       0.000000       0.000000  
+    25%         0.000000       0.000000       4.000000       4.000000  
+    50%         0.000000       0.000000       7.000000       6.000000  
+    75%         0.000000       0.000000       9.000000       9.000000  
+    max        11.000000       1.000000      32.000000      31.000000  
 
 The describe function shows a few concerning pieces. Having a minimum
 value of zero for at-bats (ab) should not be the case, as every game
@@ -202,433 +228,43 @@ summary_by_season = (
 summary_by_season
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead tr th {
-        text-align: left;
-    }
-&#10;    .dataframe thead tr:last-of-type th {
-        text-align: right;
-    }
-</style>
+                game_id                    season                  ab              \
+                   mean      min      max    mean   min   max    mean   min   max   
+    season                                                                          
+    2012     908187.264   893760  2163925  2012.0  2012  2012  22.140   0.0  39.0   
+    2013     792231.310   781217   805008  2013.0  2013  2013  26.181  13.0  62.0   
+    2014    1928347.728  1917822  1940702  2014.0  2014  2014  26.074  13.0  60.0   
+    2015    1951147.158  1940801  1963470  2015.0  2015  2015  26.253  13.0  55.0   
+    2016     373481.701   362562   385624  2016.0  2016  2016  26.189   9.0  58.0   
+    2017    1893013.879  1882307  1905175  2017.0  2017  2017  26.135  12.0  65.0   
+    2018     117810.126   107401   129819  2018.0  2018  2018  26.156  12.0  65.0   
+    2019    1692144.729  1676944  1733411  2019.0  2019  2019  26.033   8.0  64.0   
+    2020    1859995.305  1852068  1973168  2020.0  2020  2020  25.751  13.0  62.0   
+    2021    2037721.836  2008053  2081575  2021.0  2021  2021  26.008  13.0  59.0   
+    2022    2208403.061  2167162  2276200  2022.0  2022  2022  25.938  13.0  56.0   
+    2023    2383456.915  2366152  2967005  2023.0  2023  2023  25.822  12.0  60.0   
+    2024    4618723.969  4472783  5336307  2024.0  2024  2024  25.910  11.0  54.0   
+    2025    6323173.529  6304752  6386049  2025.0  2025  2025  25.832   0.0  64.0   
 
-<table class="dataframe" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr>
-<th data-quarto-table-cell-role="th"></th>
-<th colspan="3" data-quarto-table-cell-role="th"
-data-halign="left">game_id</th>
-<th colspan="3" data-quarto-table-cell-role="th"
-data-halign="left">season</th>
-<th colspan="3" data-quarto-table-cell-role="th"
-data-halign="left">ab</th>
-<th data-quarto-table-cell-role="th">r</th>
-<th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">csb</th>
-<th colspan="3" data-quarto-table-cell-role="th"
-data-halign="left">picked</th>
-<th colspan="3" data-quarto-table-cell-role="th"
-data-halign="left">go</th>
-<th colspan="3" data-quarto-table-cell-role="th"
-data-halign="left">fo</th>
-</tr>
-<tr>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">min</th>
-<th data-quarto-table-cell-role="th">max</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">min</th>
-<th data-quarto-table-cell-role="th">max</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">min</th>
-<th data-quarto-table-cell-role="th">max</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">...</th>
-<th data-quarto-table-cell-role="th">max</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">min</th>
-<th data-quarto-table-cell-role="th">max</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">min</th>
-<th data-quarto-table-cell-role="th">max</th>
-<th data-quarto-table-cell-role="th">mean</th>
-<th data-quarto-table-cell-role="th">min</th>
-<th data-quarto-table-cell-role="th">max</th>
-</tr>
-<tr>
-<th data-quarto-table-cell-role="th">season</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td data-quarto-table-cell-role="th">2012</td>
-<td>908187.264</td>
-<td>893760</td>
-<td>2163925</td>
-<td>2012.0</td>
-<td>2012</td>
-<td>2012</td>
-<td>22.140</td>
-<td>0.0</td>
-<td>39.0</td>
-<td>2.690</td>
-<td>...</td>
-<td>5.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>5.846</td>
-<td>0.0</td>
-<td>17.0</td>
-<td>4.960</td>
-<td>0.0</td>
-<td>14.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2013</td>
-<td>792231.310</td>
-<td>781217</td>
-<td>805008</td>
-<td>2013.0</td>
-<td>2013</td>
-<td>2013</td>
-<td>26.181</td>
-<td>13.0</td>
-<td>62.0</td>
-<td>4.273</td>
-<td>...</td>
-<td>11.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>7.516</td>
-<td>0.0</td>
-<td>25.0</td>
-<td>6.666</td>
-<td>0.0</td>
-<td>25.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2014</td>
-<td>1928347.728</td>
-<td>1917822</td>
-<td>1940702</td>
-<td>2014.0</td>
-<td>2014</td>
-<td>2014</td>
-<td>26.074</td>
-<td>13.0</td>
-<td>60.0</td>
-<td>4.390</td>
-<td>...</td>
-<td>6.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>7.444</td>
-<td>0.0</td>
-<td>21.0</td>
-<td>6.699</td>
-<td>0.0</td>
-<td>23.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2015</td>
-<td>1951147.158</td>
-<td>1940801</td>
-<td>1963470</td>
-<td>2015.0</td>
-<td>2015</td>
-<td>2015</td>
-<td>26.253</td>
-<td>13.0</td>
-<td>55.0</td>
-<td>4.797</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>7.456</td>
-<td>0.0</td>
-<td>27.0</td>
-<td>6.765</td>
-<td>0.0</td>
-<td>24.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2016</td>
-<td>373481.701</td>
-<td>362562</td>
-<td>385624</td>
-<td>2016.0</td>
-<td>2016</td>
-<td>2016</td>
-<td>26.189</td>
-<td>9.0</td>
-<td>58.0</td>
-<td>4.522</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>1</td>
-<td>7.526</td>
-<td>0.0</td>
-<td>27.0</td>
-<td>6.896</td>
-<td>0.0</td>
-<td>27.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2017</td>
-<td>1893013.879</td>
-<td>1882307</td>
-<td>1905175</td>
-<td>2017.0</td>
-<td>2017</td>
-<td>2017</td>
-<td>26.135</td>
-<td>12.0</td>
-<td>65.0</td>
-<td>4.301</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>7.514</td>
-<td>0.0</td>
-<td>32.0</td>
-<td>7.063</td>
-<td>0.0</td>
-<td>27.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2018</td>
-<td>117810.126</td>
-<td>107401</td>
-<td>129819</td>
-<td>2018.0</td>
-<td>2018</td>
-<td>2018</td>
-<td>26.156</td>
-<td>12.0</td>
-<td>65.0</td>
-<td>4.229</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>7.491</td>
-<td>0.0</td>
-<td>27.0</td>
-<td>7.022</td>
-<td>0.0</td>
-<td>25.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2019</td>
-<td>1692144.729</td>
-<td>1676944</td>
-<td>1733411</td>
-<td>2019.0</td>
-<td>2019</td>
-<td>2019</td>
-<td>26.033</td>
-<td>8.0</td>
-<td>64.0</td>
-<td>4.373</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>7.253</td>
-<td>0.0</td>
-<td>27.0</td>
-<td>7.057</td>
-<td>0.0</td>
-<td>27.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2020</td>
-<td>1859995.305</td>
-<td>1852068</td>
-<td>1973168</td>
-<td>2020.0</td>
-<td>2020</td>
-<td>2020</td>
-<td>25.751</td>
-<td>13.0</td>
-<td>62.0</td>
-<td>4.489</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>1</td>
-<td>6.908</td>
-<td>0.0</td>
-<td>27.0</td>
-<td>6.676</td>
-<td>0.0</td>
-<td>23.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2021</td>
-<td>2037721.836</td>
-<td>2008053</td>
-<td>2081575</td>
-<td>2021.0</td>
-<td>2021</td>
-<td>2021</td>
-<td>26.008</td>
-<td>13.0</td>
-<td>59.0</td>
-<td>4.307</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>1</td>
-<td>6.998</td>
-<td>0.0</td>
-<td>27.0</td>
-<td>6.979</td>
-<td>0.0</td>
-<td>31.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2022</td>
-<td>2208403.061</td>
-<td>2167162</td>
-<td>2276200</td>
-<td>2022.0</td>
-<td>2022</td>
-<td>2022</td>
-<td>25.938</td>
-<td>13.0</td>
-<td>56.0</td>
-<td>4.370</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>6.805</td>
-<td>0.0</td>
-<td>25.0</td>
-<td>6.946</td>
-<td>0.0</td>
-<td>23.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2023</td>
-<td>2383456.915</td>
-<td>2366152</td>
-<td>2967005</td>
-<td>2023.0</td>
-<td>2023</td>
-<td>2023</td>
-<td>25.822</td>
-<td>12.0</td>
-<td>60.0</td>
-<td>4.212</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>0</td>
-<td>6.827</td>
-<td>0.0</td>
-<td>24.0</td>
-<td>7.318</td>
-<td>0.0</td>
-<td>27.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2024</td>
-<td>4618723.969</td>
-<td>4472783</td>
-<td>5336307</td>
-<td>2024.0</td>
-<td>2024</td>
-<td>2024</td>
-<td>25.910</td>
-<td>11.0</td>
-<td>54.0</td>
-<td>4.310</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>1</td>
-<td>6.962</td>
-<td>0.0</td>
-<td>26.0</td>
-<td>7.423</td>
-<td>0.0</td>
-<td>25.0</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">2025</td>
-<td>6323173.529</td>
-<td>6304752</td>
-<td>6386049</td>
-<td>2025.0</td>
-<td>2025</td>
-<td>2025</td>
-<td>25.832</td>
-<td>0.0</td>
-<td>64.0</td>
-<td>4.743</td>
-<td>...</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0</td>
-<td>1</td>
-<td>0.000</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.000</td>
-<td>0.0</td>
-<td>0.0</td>
-</tr>
-</tbody>
-</table>
+                r  ...   csb picked             go                fo             
+             mean  ...   max   mean min max   mean  min   max   mean  min   max  
+    season         ...                                                           
+    2012    2.690  ...   5.0    0.0   0   0  5.846  0.0  17.0  4.960  0.0  14.0  
+    2013    4.273  ...  11.0    0.0   0   0  7.516  0.0  25.0  6.666  0.0  25.0  
+    2014    4.390  ...   6.0    0.0   0   0  7.444  0.0  21.0  6.699  0.0  23.0  
+    2015    4.797  ...   0.0    0.0   0   0  7.456  0.0  27.0  6.765  0.0  24.0  
+    2016    4.522  ...   0.0    0.0   0   1  7.526  0.0  27.0  6.896  0.0  27.0  
+    2017    4.301  ...   0.0    0.0   0   0  7.514  0.0  32.0  7.063  0.0  27.0  
+    2018    4.229  ...   0.0    0.0   0   0  7.491  0.0  27.0  7.022  0.0  25.0  
+    2019    4.373  ...   0.0    0.0   0   0  7.253  0.0  27.0  7.057  0.0  27.0  
+    2020    4.489  ...   0.0    0.0   0   1  6.908  0.0  27.0  6.676  0.0  23.0  
+    2021    4.307  ...   0.0    0.0   0   1  6.998  0.0  27.0  6.979  0.0  31.0  
+    2022    4.370  ...   0.0    0.0   0   0  6.805  0.0  25.0  6.946  0.0  23.0  
+    2023    4.212  ...   0.0    0.0   0   0  6.827  0.0  24.0  7.318  0.0  27.0  
+    2024    4.310  ...   0.0    0.0   0   1  6.962  0.0  26.0  7.423  0.0  25.0  
+    2025    4.743  ...   0.0    0.0   0   1  0.000  0.0   0.0  0.000  0.0   0.0  
 
-<p>14 rows × 60 columns</p>
-</div>
+    [14 rows x 60 columns]
 
 From this table, a few pieces concern me. The at-bats variable having a
 minimum value of zero for 2012 and 2025 is something that needs to be
@@ -810,35 +446,33 @@ softball_grouped.columns
 softball_grouped
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+            game_id         team  season    ab     r     h  x2b  x3b    tb   hr  \
+    0        107401       Auburn    2018  22.0   4.0   6.0  0.0  0.0   6.0  0.0   
+    1        107401     Marshall    2018  28.0   0.0   6.0  0.0  0.0   6.0  0.0   
+    2        107404  Arizona St.    2018  31.0   4.0  11.0  1.0  0.0  15.0  1.0   
+    3        107404    Tennessee    2018  28.0   7.0   6.0  2.0  0.0  14.0  2.0   
+    4        107405      Bradley    2018  25.0   8.0  10.0  5.0  0.0  15.0  0.0   
+    ...         ...          ...     ...   ...   ...   ...  ...  ...   ...  ...   
+    205128  6386030   Texas Tech    2025  22.0   1.0   3.0  0.0  0.0   3.0  0.0   
+    205129  6386048        Texas    2025  29.0  10.0  12.0  3.0  0.0  21.0  2.0   
+    205130  6386048   Texas Tech    2025  28.0   4.0   8.0  0.0  0.0   8.0  0.0   
+    205131  6386049        Texas    2025  25.0   3.0   6.0  1.0  0.0  10.0  1.0   
+    205132  6386049   Texas Tech    2025  21.0   4.0   6.0  1.0  0.0   7.0  0.0   
 
-|  | game_id | team | season | ab | r | h | x2b | x3b | tb | hr | ... | sb | csb | picked | go | fo | pa | x1b | avg | obp | slg |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| 0 | 107401 | Auburn | 2018 | 22.0 | 4.0 | 6.0 | 0.0 | 0.0 | 6.0 | 0.0 | ... | 2.0 | 0.0 | 0 | 10.0 | 6.0 | 31.0 | 6.0 | 0.273 | 0.452 | 0.273 |
-| 1 | 107401 | Marshall | 2018 | 28.0 | 0.0 | 6.0 | 0.0 | 0.0 | 6.0 | 0.0 | ... | 2.0 | 0.0 | 0 | 10.0 | 2.0 | 29.0 | 6.0 | 0.214 | 0.241 | 0.214 |
-| 2 | 107404 | Arizona St. | 2018 | 31.0 | 4.0 | 11.0 | 1.0 | 0.0 | 15.0 | 1.0 | ... | 0.0 | 0.0 | 0 | 10.0 | 5.0 | 34.0 | 9.0 | 0.355 | 0.412 | 0.484 |
-| 3 | 107404 | Tennessee | 2018 | 28.0 | 7.0 | 6.0 | 2.0 | 0.0 | 14.0 | 2.0 | ... | 1.0 | 0.0 | 0 | 4.0 | 5.0 | 32.0 | 2.0 | 0.214 | 0.312 | 0.500 |
-| 4 | 107405 | Bradley | 2018 | 25.0 | 8.0 | 10.0 | 5.0 | 0.0 | 15.0 | 0.0 | ... | 1.0 | 0.0 | 0 | 7.0 | 4.0 | 31.0 | 5.0 | 0.400 | 0.467 | 0.600 |
-| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| 205128 | 6386030 | Texas Tech | 2025 | 22.0 | 1.0 | 3.0 | 0.0 | 0.0 | 3.0 | 0.0 | ... | 0.0 | 0.0 | 0 | 0.0 | 0.0 | 23.0 | 3.0 | 0.136 | 0.174 | 0.136 |
-| 205129 | 6386048 | Texas | 2025 | 29.0 | 10.0 | 12.0 | 3.0 | 0.0 | 21.0 | 2.0 | ... | 2.0 | 0.0 | 0 | 0.0 | 0.0 | 32.0 | 7.0 | 0.414 | 0.452 | 0.724 |
-| 205130 | 6386048 | Texas Tech | 2025 | 28.0 | 4.0 | 8.0 | 0.0 | 0.0 | 8.0 | 0.0 | ... | 0.0 | 0.0 | 0 | 0.0 | 0.0 | 29.0 | 8.0 | 0.286 | 0.310 | 0.286 |
-| 205131 | 6386049 | Texas | 2025 | 25.0 | 3.0 | 6.0 | 1.0 | 0.0 | 10.0 | 1.0 | ... | 0.0 | 0.0 | 0 | 0.0 | 0.0 | 29.0 | 4.0 | 0.240 | 0.310 | 0.400 |
-| 205132 | 6386049 | Texas Tech | 2025 | 21.0 | 4.0 | 6.0 | 1.0 | 0.0 | 7.0 | 0.0 | ... | 1.0 | 0.0 | 0 | 0.0 | 0.0 | 27.0 | 5.0 | 0.286 | 0.407 | 0.333 |
+            ...   sb  csb  picked    go   fo    pa  x1b    avg    obp    slg  
+    0       ...  2.0  0.0       0  10.0  6.0  31.0  6.0  0.273  0.452  0.273  
+    1       ...  2.0  0.0       0  10.0  2.0  29.0  6.0  0.214  0.241  0.214  
+    2       ...  0.0  0.0       0  10.0  5.0  34.0  9.0  0.355  0.412  0.484  
+    3       ...  1.0  0.0       0   4.0  5.0  32.0  2.0  0.214  0.312  0.500  
+    4       ...  1.0  0.0       0   7.0  4.0  31.0  5.0  0.400  0.467  0.600  
+    ...     ...  ...  ...     ...   ...  ...   ...  ...    ...    ...    ...  
+    205128  ...  0.0  0.0       0   0.0  0.0  23.0  3.0  0.136  0.174  0.136  
+    205129  ...  2.0  0.0       0   0.0  0.0  32.0  7.0  0.414  0.452  0.724  
+    205130  ...  0.0  0.0       0   0.0  0.0  29.0  8.0  0.286  0.310  0.286  
+    205131  ...  0.0  0.0       0   0.0  0.0  29.0  4.0  0.240  0.310  0.400  
+    205132  ...  1.0  0.0       0   0.0  0.0  27.0  5.0  0.286  0.407  0.333  
 
-<p>205133 rows × 26 columns</p>
-</div>
+    [205133 rows x 26 columns]
 
 After creating these columns, all of the new statistics appear in the
 columns of the grouped dataset. The total rows is an odd number, which
@@ -922,35 +556,33 @@ softball_grouped = softball_grouped[softball_grouped['ab'] != 0]
 softball_grouped
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+            game_id         team season    ab     r     h  x2b  x3b    tb   hr  \
+    0        107401       Auburn   2018  22.0   4.0   6.0  0.0  0.0   6.0  0.0   
+    1        107401     Marshall   2018  28.0   0.0   6.0  0.0  0.0   6.0  0.0   
+    2        107404  Arizona St.   2018  31.0   4.0  11.0  1.0  0.0  15.0  1.0   
+    3        107404    Tennessee   2018  28.0   7.0   6.0  2.0  0.0  14.0  2.0   
+    4        107405      Bradley   2018  25.0   8.0  10.0  5.0  0.0  15.0  0.0   
+    ...         ...          ...    ...   ...   ...   ...  ...  ...   ...  ...   
+    205128  6386030   Texas Tech   2025  22.0   1.0   3.0  0.0  0.0   3.0  0.0   
+    205129  6386048        Texas   2025  29.0  10.0  12.0  3.0  0.0  21.0  2.0   
+    205130  6386048   Texas Tech   2025  28.0   4.0   8.0  0.0  0.0   8.0  0.0   
+    205131  6386049        Texas   2025  25.0   3.0   6.0  1.0  0.0  10.0  1.0   
+    205132  6386049   Texas Tech   2025  21.0   4.0   6.0  1.0  0.0   7.0  0.0   
 
-|  | game_id | team | season | ab | r | h | x2b | x3b | tb | hr | ... | sb | csb | picked | go | fo | pa | x1b | avg | obp | slg |
-|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
-| 0 | 107401 | Auburn | 2018 | 22.0 | 4.0 | 6.0 | 0.0 | 0.0 | 6.0 | 0.0 | ... | 2.0 | 0.0 | 0 | 10.0 | 6.0 | 31.0 | 6.0 | 0.273 | 0.452 | 0.273 |
-| 1 | 107401 | Marshall | 2018 | 28.0 | 0.0 | 6.0 | 0.0 | 0.0 | 6.0 | 0.0 | ... | 2.0 | 0.0 | 0 | 10.0 | 2.0 | 29.0 | 6.0 | 0.214 | 0.241 | 0.214 |
-| 2 | 107404 | Arizona St. | 2018 | 31.0 | 4.0 | 11.0 | 1.0 | 0.0 | 15.0 | 1.0 | ... | 0.0 | 0.0 | 0 | 10.0 | 5.0 | 34.0 | 9.0 | 0.355 | 0.412 | 0.484 |
-| 3 | 107404 | Tennessee | 2018 | 28.0 | 7.0 | 6.0 | 2.0 | 0.0 | 14.0 | 2.0 | ... | 1.0 | 0.0 | 0 | 4.0 | 5.0 | 32.0 | 2.0 | 0.214 | 0.312 | 0.500 |
-| 4 | 107405 | Bradley | 2018 | 25.0 | 8.0 | 10.0 | 5.0 | 0.0 | 15.0 | 0.0 | ... | 1.0 | 0.0 | 0 | 7.0 | 4.0 | 31.0 | 5.0 | 0.400 | 0.467 | 0.600 |
-| ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... |
-| 205128 | 6386030 | Texas Tech | 2025 | 22.0 | 1.0 | 3.0 | 0.0 | 0.0 | 3.0 | 0.0 | ... | 0.0 | 0.0 | 0 | 0.0 | 0.0 | 23.0 | 3.0 | 0.136 | 0.174 | 0.136 |
-| 205129 | 6386048 | Texas | 2025 | 29.0 | 10.0 | 12.0 | 3.0 | 0.0 | 21.0 | 2.0 | ... | 2.0 | 0.0 | 0 | 0.0 | 0.0 | 32.0 | 7.0 | 0.414 | 0.452 | 0.724 |
-| 205130 | 6386048 | Texas Tech | 2025 | 28.0 | 4.0 | 8.0 | 0.0 | 0.0 | 8.0 | 0.0 | ... | 0.0 | 0.0 | 0 | 0.0 | 0.0 | 29.0 | 8.0 | 0.286 | 0.310 | 0.286 |
-| 205131 | 6386049 | Texas | 2025 | 25.0 | 3.0 | 6.0 | 1.0 | 0.0 | 10.0 | 1.0 | ... | 0.0 | 0.0 | 0 | 0.0 | 0.0 | 29.0 | 4.0 | 0.240 | 0.310 | 0.400 |
-| 205132 | 6386049 | Texas Tech | 2025 | 21.0 | 4.0 | 6.0 | 1.0 | 0.0 | 7.0 | 0.0 | ... | 1.0 | 0.0 | 0 | 0.0 | 0.0 | 27.0 | 5.0 | 0.286 | 0.407 | 0.333 |
+            ...   sb  csb  picked    go   fo    pa  x1b    avg    obp    slg  
+    0       ...  2.0  0.0       0  10.0  6.0  31.0  6.0  0.273  0.452  0.273  
+    1       ...  2.0  0.0       0  10.0  2.0  29.0  6.0  0.214  0.241  0.214  
+    2       ...  0.0  0.0       0  10.0  5.0  34.0  9.0  0.355  0.412  0.484  
+    3       ...  1.0  0.0       0   4.0  5.0  32.0  2.0  0.214  0.312  0.500  
+    4       ...  1.0  0.0       0   7.0  4.0  31.0  5.0  0.400  0.467  0.600  
+    ...     ...  ...  ...     ...   ...  ...   ...  ...    ...    ...    ...  
+    205128  ...  0.0  0.0       0   0.0  0.0  23.0  3.0  0.136  0.174  0.136  
+    205129  ...  2.0  0.0       0   0.0  0.0  32.0  7.0  0.414  0.452  0.724  
+    205130  ...  0.0  0.0       0   0.0  0.0  29.0  8.0  0.286  0.310  0.286  
+    205131  ...  0.0  0.0       0   0.0  0.0  29.0  4.0  0.240  0.310  0.400  
+    205132  ...  1.0  0.0       0   0.0  0.0  27.0  5.0  0.286  0.407  0.333  
 
-<p>205122 rows × 26 columns</p>
-</div>
+    [205122 rows x 26 columns]
 
 For the clustering piece of the project, I created another dataframe
 that added up all offensive statistics for each team per season. Batting
@@ -1016,35 +648,33 @@ team_totals = team_totals[['team', 'season', 'iso', 'sb opportunity rate', 'sing
 team_totals
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+                        team season    iso  sb opportunity rate  single share  \
+    0     A&M-Corpus Christi   2012  0.001                0.026         0.995   
+    1     A&M-Corpus Christi   2013  0.076                0.039         0.844   
+    2     A&M-Corpus Christi   2014  0.107                0.069         0.810   
+    3     A&M-Corpus Christi   2015  0.099                0.110         0.782   
+    4     A&M-Corpus Christi   2016  0.048                0.073         0.852   
+    ...                  ...    ...    ...                  ...           ...   
+    4503      Youngstown St.   2021  0.129                0.077         0.728   
+    4504      Youngstown St.   2022  0.102                0.093         0.739   
+    4505      Youngstown St.   2023  0.087                0.157         0.757   
+    4506      Youngstown St.   2024  0.119                0.102         0.742   
+    4507      Youngstown St.   2025  0.082                0.051         0.808   
 
-|  | team | season | iso | sb opportunity rate | single share | strikeout ratio | r |
-|----|----|----|----|----|----|----|----|
-| 0 | A&M-Corpus Christi | 2012 | 0.001 | 0.026 | 0.995 | 0.123 | 46.0 |
-| 1 | A&M-Corpus Christi | 2013 | 0.076 | 0.039 | 0.844 | 0.170 | 134.0 |
-| 2 | A&M-Corpus Christi | 2014 | 0.107 | 0.069 | 0.810 | 0.142 | 170.0 |
-| 3 | A&M-Corpus Christi | 2015 | 0.099 | 0.110 | 0.782 | 0.112 | 170.0 |
-| 4 | A&M-Corpus Christi | 2016 | 0.048 | 0.073 | 0.852 | 0.132 | 107.0 |
-| ... | ... | ... | ... | ... | ... | ... | ... |
-| 4503 | Youngstown St. | 2021 | 0.129 | 0.077 | 0.728 | 0.133 | 259.0 |
-| 4504 | Youngstown St. | 2022 | 0.102 | 0.093 | 0.739 | 0.189 | 218.0 |
-| 4505 | Youngstown St. | 2023 | 0.087 | 0.157 | 0.757 | 0.149 | 200.0 |
-| 4506 | Youngstown St. | 2024 | 0.119 | 0.102 | 0.742 | 0.155 | 267.0 |
-| 4507 | Youngstown St. | 2025 | 0.082 | 0.051 | 0.808 | 0.144 | 208.0 |
+          strikeout ratio      r  
+    0               0.123   46.0  
+    1               0.170  134.0  
+    2               0.142  170.0  
+    3               0.112  170.0  
+    4               0.132  107.0  
+    ...               ...    ...  
+    4503            0.133  259.0  
+    4504            0.189  218.0  
+    4505            0.149  200.0  
+    4506            0.155  267.0  
+    4507            0.144  208.0  
 
-<p>4508 rows × 7 columns</p>
-</div>
+    [4508 rows x 7 columns]
 
 ### Visualizations
 
@@ -1704,91 +1334,73 @@ cluster2 = X[X["cluster"] == 2]
 cluster0.describe()
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+           season        iso  sb opportunity rate  single share  strikeout ratio  \
+    count    10.0  10.000000            10.000000     10.000000        10.000000   
+    mean   2025.0   0.168800             0.240900      0.706000         0.117800   
+    std       0.0   0.035611             0.051806      0.038624         0.029043   
+    min    2025.0   0.108000             0.192000      0.663000         0.075000   
+    25%    2025.0   0.165750             0.198500      0.677500         0.100000   
+    50%    2025.0   0.174500             0.211500      0.699500         0.112500   
+    75%    2025.0   0.179750             0.294000      0.720500         0.131750   
+    max    2025.0   0.229000             0.318000      0.772000         0.177000   
 
-|  | season | iso | sb opportunity rate | single share | strikeout ratio | r | cluster |
-|----|----|----|----|----|----|----|----|
-| count | 10.0 | 10.000000 | 10.000000 | 10.000000 | 10.000000 | 10.000000 | 10.0 |
-| mean | 2025.0 | 0.168800 | 0.240900 | 0.706000 | 0.117800 | 369.300000 | 0.0 |
-| std | 0.0 | 0.035611 | 0.051806 | 0.038624 | 0.029043 | 71.079064 | 0.0 |
-| min | 2025.0 | 0.108000 | 0.192000 | 0.663000 | 0.075000 | 264.000000 | 0.0 |
-| 25% | 2025.0 | 0.165750 | 0.198500 | 0.677500 | 0.100000 | 317.000000 | 0.0 |
-| 50% | 2025.0 | 0.174500 | 0.211500 | 0.699500 | 0.112500 | 375.500000 | 0.0 |
-| 75% | 2025.0 | 0.179750 | 0.294000 | 0.720500 | 0.131750 | 413.000000 | 0.0 |
-| max | 2025.0 | 0.229000 | 0.318000 | 0.772000 | 0.177000 | 496.000000 | 0.0 |
-
-</div>
+                    r  cluster  
+    count   10.000000     10.0  
+    mean   369.300000      0.0  
+    std     71.079064      0.0  
+    min    264.000000      0.0  
+    25%    317.000000      0.0  
+    50%    375.500000      0.0  
+    75%    413.000000      0.0  
+    max    496.000000      0.0  
 
 ``` python
 cluster1.describe()
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+           season       iso  sb opportunity rate  single share  strikeout ratio  \
+    count    25.0  25.00000            25.000000     25.000000        25.000000   
+    mean   2025.0   0.24032             0.116720      0.622960         0.129040   
+    std       0.0   0.03979             0.037538      0.035248         0.024513   
+    min    2025.0   0.18300             0.054000      0.499000         0.097000   
+    25%    2025.0   0.21400             0.082000      0.609000         0.112000   
+    50%    2025.0   0.23000             0.129000      0.632000         0.123000   
+    75%    2025.0   0.25500             0.139000      0.642000         0.135000   
+    max    2025.0   0.36500             0.204000      0.668000         0.189000   
 
-|  | season | iso | sb opportunity rate | single share | strikeout ratio | r | cluster |
-|----|----|----|----|----|----|----|----|
-| count | 25.0 | 25.00000 | 25.000000 | 25.000000 | 25.000000 | 25.000000 | 25.0 |
-| mean | 2025.0 | 0.24032 | 0.116720 | 0.622960 | 0.129040 | 398.240000 | 1.0 |
-| std | 0.0 | 0.03979 | 0.037538 | 0.035248 | 0.024513 | 67.077865 | 0.0 |
-| min | 2025.0 | 0.18300 | 0.054000 | 0.499000 | 0.097000 | 280.000000 | 1.0 |
-| 25% | 2025.0 | 0.21400 | 0.082000 | 0.609000 | 0.112000 | 352.000000 | 1.0 |
-| 50% | 2025.0 | 0.23000 | 0.129000 | 0.632000 | 0.123000 | 401.000000 | 1.0 |
-| 75% | 2025.0 | 0.25500 | 0.139000 | 0.642000 | 0.135000 | 454.000000 | 1.0 |
-| max | 2025.0 | 0.36500 | 0.204000 | 0.668000 | 0.189000 | 495.000000 | 1.0 |
-
-</div>
+                    r  cluster  
+    count   25.000000     25.0  
+    mean   398.240000      1.0  
+    std     67.077865      0.0  
+    min    280.000000      1.0  
+    25%    352.000000      1.0  
+    50%    401.000000      1.0  
+    75%    454.000000      1.0  
+    max    495.000000      1.0  
 
 ``` python
 cluster2.describe()
 ```
 
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-&#10;    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-&#10;    .dataframe thead th {
-        text-align: right;
-    }
-</style>
+           season        iso  sb opportunity rate  single share  strikeout ratio  \
+    count    29.0  29.000000            29.000000     29.000000        29.000000   
+    mean   2025.0   0.154276             0.104241      0.709000         0.118414   
+    std       0.0   0.028626             0.032756      0.031181         0.022408   
+    min    2025.0   0.098000             0.037000      0.659000         0.077000   
+    25%    2025.0   0.135000             0.088000      0.691000         0.103000   
+    50%    2025.0   0.155000             0.106000      0.704000         0.117000   
+    75%    2025.0   0.171000             0.119000      0.732000         0.129000   
+    max    2025.0   0.212000             0.168000      0.782000         0.166000   
 
-|  | season | iso | sb opportunity rate | single share | strikeout ratio | r | cluster |
-|----|----|----|----|----|----|----|----|
-| count | 29.0 | 29.000000 | 29.000000 | 29.000000 | 29.000000 | 29.000000 | 29.0 |
-| mean | 2025.0 | 0.154276 | 0.104241 | 0.709000 | 0.118414 | 321.758621 | 2.0 |
-| std | 0.0 | 0.028626 | 0.032756 | 0.031181 | 0.022408 | 59.550492 | 0.0 |
-| min | 2025.0 | 0.098000 | 0.037000 | 0.659000 | 0.077000 | 242.000000 | 2.0 |
-| 25% | 2025.0 | 0.135000 | 0.088000 | 0.691000 | 0.103000 | 270.000000 | 2.0 |
-| 50% | 2025.0 | 0.155000 | 0.106000 | 0.704000 | 0.117000 | 313.000000 | 2.0 |
-| 75% | 2025.0 | 0.171000 | 0.119000 | 0.732000 | 0.129000 | 367.000000 | 2.0 |
-| max | 2025.0 | 0.212000 | 0.168000 | 0.782000 | 0.166000 | 465.000000 | 2.0 |
-
-</div>
+                    r  cluster  
+    count   29.000000     29.0  
+    mean   321.758621      2.0  
+    std     59.550492      0.0  
+    min    242.000000      2.0  
+    25%    270.000000      2.0  
+    50%    313.000000      2.0  
+    75%    367.000000      2.0  
+    max    465.000000      2.0  
 
 ``` python
 cluster_centers = pd.DataFrame(
